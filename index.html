@@ -3,365 +3,500 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muziekbingo</title>
-<meta name="claude:search" content="Muziekbingo voor een feestje: 79 bekende nummers uit 50 jaar, 30 bingokaarten van 5 bij 5 voor 10 spelers met elk 3 kaarten. De spelleider speelt het volgende nummer af via Spotify, ziet welke nummers al geweest zijn en controleert per kaart of het een bingo is. Donker feestontwerp met grote knoppen, ook als printbare kaarten.">
+<title>Kerstbingo 2</title>
+<meta name="claude:search" content="Tweede ronde muziekbingo voor kerst met 75 andere bekende liedjes uit alle genres en decennia, plus kerstklassiekers, en 30 bingokaarten voor 10 spelers met elk 3 kaarten. De spelleider trekt liedjes, opent ze in Spotify en controleert per kaartnummer of er bingo is. Donkergroen en rood, met printbare kaarten.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f4d34">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kerstbingo 2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff6fb,#16081f);--ink:light-dark(#1d0b26,#fbeefe);--panel:light-dark(#ffffff,#24102f);--line:light-dark(#ecd3ea,#3d2149);--mag:#d1127a;--yel:#ffd43b;--ok:#1fb86a;--mute:light-dark(#6b5272,#bca5c6)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#0b1f17);--card:light-dark(#fff,#123326);--ink:light-dark(#11241b,#eef4ef);--mute:light-dark(#5a6b62,#9fb5a8);--green:#0f4d34;--red:#c8102e;--gold:#e9b949;--line:light-dark(#dcd6cc,#24493a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-button,input,select{font:inherit;font-size:16px}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:600;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-button.main{background:var(--yel);color:#1d0b26;box-shadow:none}
-button.mag{background:var(--mag);color:#fff;box-shadow:none}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-input,select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select{font:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:0 18px;font-weight:800;cursor:pointer;background:var(--green);color:#fff}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.5;cursor:wait}
+button.red{background:var(--red)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
 a{color:inherit}
-header{background:#16081f;color:#fbeefe;padding:16px 16px 0}
-header .in,main{max-width:1240px;margin:auto}
-header h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:800}
-header p{margin:6px 0 14px;color:#d8c2e0}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600;color:#d8c2e0}
-nav a.on{background:var(--bg);color:var(--ink)}
-main{padding:20px 16px 60px}
-section{display:none}section.on{display:block}
-h2{font-size:24px;margin:28px 0 12px;line-height:1.15}
-.small{font-size:14px;color:var(--mute)}
+header{background:var(--green);color:#fff;padding:18px 16px 0;position:relative;overflow:hidden}
+header .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;justify-content:space-between}
+header h1{font-size:clamp(34px,6vw,52px)}
+header p{margin:4px 0 14px;opacity:.85}
+nav{display:flex;gap:4px;max-width:1240px;margin:8px auto 0;overflow-x:auto}
+nav button{background:transparent;border-radius:10px 10px 0 0;color:#fff;opacity:.8;flex:none}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.25}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+section[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media(max-width:600px){nav{gap:2px}nav button{flex:1 1 auto;padding:4px;font-size:13px;line-height:1.15;min-width:min-content}}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.now{background:var(--red);color:#fff;border:0;text-align:center;padding:28px 18px}
+.now .n{font-weight:800;opacity:.85}
+.now h2{font-size:clamp(30px,5vw,46px);margin:8px 0 4px}
+.now .a{font-size:20px;opacity:.95}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.stage{background:linear-gradient(135deg,var(--mag),#6a1b9a);color:#fff;border-radius:24px;padding:clamp(20px,4vw,40px);display:grid;gap:18px}
-.stage .nr{font-weight:600;opacity:.85}
-.stage .title{font-size:clamp(32px,7vw,56px);font-weight:800;line-height:1.05}
-.stage .artist{font-size:clamp(18px,3vw,24px);opacity:.9}
-.stage button{box-shadow:none}
-.stage .big{font-size:20px;min-height:60px;padding:0 28px}
-.status{font-size:15px;background:rgba(0,0,0,.25);padding:8px 12px;border-radius:10px}
-.status:empty{display:none}
-.alert{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--yel);color:#1d0b26;font-weight:600}
-.alert:empty{display:none}
-.played{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;padding:0;list-style:none;margin:0}
-.played li{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
-.played b{display:block;font-size:15px}
-.played .n{color:var(--mag);font-weight:800;margin-right:6px}
-.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px;break-inside:avoid}
-.card h3{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between;gap:8px}
-.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.cell{aspect-ratio:1;border-radius:8px;border:1.5px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:3px;font-size:clamp(9px,1.5vw,13px);line-height:1.15;overflow:hidden;hyphens:auto}
-.cell b{font-weight:600}
-.cell span{color:var(--mute);font-size:.85em}
-.cell.free{background:var(--mag);color:#fff;font-weight:800;border-color:var(--mag)}
-.cell.hit{background:var(--ok);color:#fff;border-color:var(--ok)}
-.cell.hit span{color:#eafff3}
-.cell.line{box-shadow:inset 0 0 0 3px var(--yel)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.verdict{font-size:clamp(28px,6vw,48px);font-weight:800;margin:8px 0}
-.verdict.yes{color:var(--ok)}.verdict.no{color:var(--mag)}
-.check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:760px){.check{grid-template-columns:minmax(0,1fr)}}
-.box{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px}
-.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.names label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-code{overflow-wrap:anywhere;background:var(--panel);padding:2px 6px;border-radius:6px}
-ol li{margin-bottom:6px}
-.hidden{display:none!important}
-.print{display:none}
-@media print{
- header,nav,main>section,.noprint{display:none!important}
- body{background:#fff;color:#000}
- .print{display:block}
- .print .page{page-break-after:always;display:grid;gap:10px}
- .print .card{border:2px solid #000;padding:8px}
- .print .cell{border:1px solid #000;font-size:10px;color:#000;background:#fff}
- .print .cell span{color:#444}
- .print .cell.free{background:#000;color:#fff}
- .print h3{font-size:15px}
-}
-@media(prefers-reduced-motion:no-preference){.stage .title{transition:opacity .2s}}
+.now .row{justify-content:center;margin-top:20px}
+.now button:not(.sp){background:#fff;color:var(--red)}
+.spst{font-size:14px;margin:8px 0;padding:10px 12px;border-radius:10px;background:light-dark(#eef6f0,#0f2a1f)}.spst.err{background:light-dark(#fde8eb,#3a1218)}
+.sp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#1db954;color:#06210f;font-weight:800;text-decoration:none}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 4px}
+.stat b{font-size:28px;display:block;line-height:1}
+.stat span{color:var(--mute);font-size:14px}
+.songs{list-style:none;margin:10px 0 0;padding:0;columns:2 260px;column-gap:16px}
+.songs li{break-inside:avoid;display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.songs label{flex:1;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:40px}
+.songs input{min-height:auto;width:20px;height:20px;accent-color:var(--red);flex:none}
+.songs .t{font-weight:600}.songs .ar{color:var(--mute);font-size:14px}
+.songs li.on .t{color:var(--red)}
+.songs a{font-size:13px;color:var(--mute);flex:none;padding:8px}
+.num{color:var(--mute);font-size:13px;width:2.2em;flex:none;text-align:right}
+.bcard{border:3px solid var(--green);border-radius:14px;overflow:hidden;background:var(--card)}
+.bcard .hd{background:var(--green);color:#fff;display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;gap:8px}
+.bcard .hd b{font-family:"Berkshire Swash",serif;font-weight:400;font-size:24px}
+.bcard .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.bcard .c{border:1px solid var(--line);min-height:74px;padding:5px;font-size:12px;line-height:1.2;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.bcard .c small{color:var(--mute);font-size:10.5px;margin-top:2px}
+.bcard .c.hit{background:var(--red);color:#fff}.bcard .c.hit small{color:#ffd9de}
+.bcard .c.win{box-shadow:inset 0 0 0 4px var(--gold)}
+.bcard .c.free{background:var(--gold);color:#3b2a00;font-weight:800}
+.verdict{border-radius:14px;padding:16px;margin:14px 0;font-weight:800;font-size:20px}
+.verdict.yes{background:var(--red);color:#fff}
+.verdict.no{background:var(--card);border:2px dashed var(--line)}
+.verdict small{display:block;font-weight:600;font-size:15px;opacity:.9;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.chip.w{background:var(--red);border-color:var(--red);color:#fff}
+.chip.c1{border-color:var(--gold)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:14px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}
+.names label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.muted{color:var(--mute)}
+.hint{font-size:14px;color:var(--mute);margin-top:8px}
+dialog{border:0;border-radius:16px;padding:20px;max-width:420px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+/* print mode for PDF */
+body.print header,body.print nav,body.print main{display:none}
+#printout{display:none}
+body.print #printout{display:block}
+body.print{background:#fff;color:#11241b}
+.pg{width:200mm;height:286mm;margin:0 auto;padding:2mm 0;overflow:hidden;display:flex;flex-direction:column;gap:4mm;page-break-after:always;break-after:page}
+.pg .who{font-family:"Berkshire Swash",serif;font-size:22px;color:var(--green);display:flex;justify-content:space-between;align-items:baseline}
+.pg .who span{font-family:Nunito,sans-serif;font-size:12px;color:#5a6b62}
+.pg .bcard{height:88mm;flex:none;display:flex;flex-direction:column;background:#fff;--line:#cfc8bc;--card:#fff;--mute:#5a6b62}
+.pg .bcard .hd{padding:4px 12px}.pg .bcard .hd b{font-size:20px}
+.pg .bcard .g{flex:1;min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))}
+.pg .bcard .c{min-height:0;font-size:9.5pt;color:#11241b}
+.pg .bcard .c small{font-size:7.5pt}
+.pg .bcard .c.free{color:#3b2a00}
+@page{size:A4;margin:5mm}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>Muziekbingo</h1>
-<p>79 nummers · 30 kaarten · 10 spelers met elk 3 kaarten</p>
-<nav id="nav">
-<a href="#spel">Spel</a><a href="#controle">Controleer kaart</a><a href="#kaarten">Kaarten</a><a href="#spotify">Spotify &amp; instellingen</a>
-</nav></div></header>
-
+<header>
+  <svg class="snow" aria-hidden="true" width="100%" height="100%"><defs><pattern id="s" width="90" height="70" patternUnits="userSpaceOnUse"><circle cx="10" cy="12" r="2" fill="#fff"/><circle cx="55" cy="30" r="3" fill="#fff"/><circle cx="30" cy="58" r="1.6" fill="#fff"/><circle cx="80" cy="8" r="1.3" fill="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#s)"/></svg>
+  <div class="in">
+    <div><h1>Kerstbingo 2</h1><p>75 liedjes voor jong en oud · 10 spelers · 3 kaarten per persoon</p></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-v="spel" aria-selected="true">Spelen</button>
+    <button role="tab" data-v="check" aria-selected="false">Kaart controleren</button>
+    <button role="tab" data-v="kaarten" aria-selected="false">Kaarten & spelers</button>
+    <button role="tab" data-v="lijst" aria-selected="false">Alle liedjes</button>
+  </nav>
+</header>
 <main>
-<section id="v-spel">
- <div class="stage">
-  <div class="nr" id="nowNr">Nog geen nummer gespeeld</div>
-  <div>
-   <div class="title" id="nowTitle">Klik op “Volgende nummer”</div>
-   <div class="artist" id="nowArtist">De app kiest een willekeurig nummer en start het op Spotify.</div>
-  </div>
-  <div class="row">
-   <button class="main big" id="next">Volgende nummer ▶</button>
-   <button id="replay">Opnieuw afspelen</button>
-   <button id="pause">Pauze</button>
-   <a id="openLink" class="hidden" target="_blank" rel="noopener" style="color:#fff;font-weight:600">Open in Spotify ↗</a>
-  </div>
-  <div class="row">
-   <button id="undo">Vorige ongedaan maken</button>
-   <button id="hide">Titel verbergen</button>
-   <button id="newGame">Nieuw spel</button>
-  </div>
-  <div class="status" id="status"></div>
- </div>
- <div class="alert" id="alert"></div>
- <h2 id="playedHead">Gespeeld (0 van 79)</h2>
- <ul class="played" id="played"></ul>
-</section>
+  <section id="v-spel">
+    <div class="grid2">
+      <div>
+        <div class="panel now" id="now"><div class="n">Klik op de knop om te beginnen</div><h2>Klaar voor de kerstbingo?</h2><div class="row"><button id="draw">Trek eerste liedje</button></div></div>
+        <div class="stat" id="stat"></div>
+        <div class="panel" style="margin-top:14px">
+          <div class="row" style="justify-content:space-between"><b>Spelvorm</b>
+            <select id="mode" aria-label="Spelvorm"><option value="1">1 lijn (rij, kolom of diagonaal)</option><option value="2">2 lijnen</option><option value="25">Volle kaart</option></select></div>
+          <p class="hint">Lijnen tellen horizontaal, verticaal en diagonaal. Het middelste vakje is vrij.</p>
+          <div class="row" style="margin-top:8px"><button class="alt" id="undo">Laatste ongedaan maken</button><button class="alt" id="reset">Nieuw spel</button></div>
+        </div>
+        <div class="panel" id="sp" style="margin-top:14px">
+          <b>Spotify-koppeling</b>
+          <div id="spbody"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <b>Wie heeft bingo?</b>
+        <p class="hint" style="margin-top:2px">Rood = bingo volgens de spelvorm. Goud rand = nog 1 liedje nodig. Tik op een kaart om hem te bekijken.</p>
+        <div class="chips" id="leaders"></div>
+        <b style="display:block;margin-top:18px">Gespeeld (nieuwste eerst)</b>
+        <ol class="songs" id="played" style="columns:1"></ol>
+      </div>
+    </div>
+  </section>
 
-<section id="v-controle">
- <div class="check">
-  <div class="box">
-   <h2 style="margin-top:0">Is het bingo?</h2>
-   <div class="row">
-    <label for="cardNo">Kaartnummer</label>
-    <input id="cardNo" type="number" min="1" max="30" inputmode="numeric" style="width:110px">
-    <button class="main" id="checkBtn">Controleer</button>
-   </div>
-   <div class="row" style="margin-top:12px">
-    <label for="rule">Bingo telt bij</label>
-    <select id="rule">
-     <option value="1">1 volle lijn</option>
-     <option value="2">2 volle lijnen</option>
-     <option value="12">Volle kaart</option>
-    </select>
-   </div>
-   <p class="small">Een lijn is een rij, kolom of diagonaal van 5. Het midden is gratis.</p>
-   <div id="verdict"></div>
-  </div>
-  <div id="checkCard"></div>
- </div>
- <h2>Stand van alle kaarten</h2>
- <p class="small">Kaarten die nu bingo hebben staan bovenaan.</p>
- <div id="overview" class="played"></div>
-</section>
+  <section id="v-check" hidden>
+    <div class="row">
+      <label for="cardno"><b>Kaartnummer</b></label>
+      <input id="cardno" type="number" min="1" max="30" inputmode="numeric" placeholder="1–30" style="width:120px">
+      <button id="checkbtn">Controleer</button>
+    </div>
+    <p class="hint">Het nummer staat rechtsboven op elk kaartje. Of kies hieronder.</p>
+    <div class="chips" id="allchips"></div>
+    <div id="result"></div>
+  </section>
 
-<section id="v-kaarten">
- <div class="row noprint">
-  <button class="main" id="printBtn">Kaarten afdrukken</button>
-  <span class="small">Per speler één pagina met 3 kaarten. Werkt in de gehoste versie; in Claude kun je een kaart ook openen en screenshotten.</span>
- </div>
- <h2>Spelers</h2>
- <div class="names" id="names"></div>
- <h2>Alle kaarten <span class="small" id="setLabel"></span></h2>
- <div class="cards" id="cards"></div>
-</section>
+  <section id="v-kaarten" hidden>
+    <div class="panel">
+      <b>Namen van de spelers</b>
+      <p class="hint">Speler 1 krijgt kaart 1–3, speler 2 kaart 4–6, enzovoort. <a href="https://kayvanlith.github.io/Muziekbingo-Kay/Kerstbingo-2-kaarten.pdf" target="_blank" rel="noopener">Download de printbare PDF</a> met alle 30 kaarten (één A4 per speler).</p>
+      <div class="names" id="names"></div>
+    </div>
+    <div class="row" style="margin-top:18px"><label for="who"><b>Bekijk kaarten van</b></label><select id="who"></select></div>
+    <div class="cards3" id="pcards"></div>
+  </section>
 
-<section id="v-spotify">
- <div class="box" id="apiBox">
-  <h2 style="margin-top:0">Spotify koppelen</h2>
-  <p id="conn" class="small">Niet gekoppeld.</p>
-  <div class="row">
-   <label for="clientId">Client ID</label>
-   <input id="clientId" style="flex:1;min-width:220px" placeholder="plak hier je Spotify Client ID" autocomplete="off">
-   <button class="main" id="connect">Koppel Spotify</button>
-   <button id="disconnect">Ontkoppel</button>
-  </div>
-  <p class="small">Redirect URI om in je Spotify-app in te vullen: <code id="redir"></code></p>
-  <ol class="small">
-   <li>Ga naar developer.spotify.com/dashboard, log in en kies <b>Create app</b>.</li>
-   <li>Vul een naam in, plak de redirect URI hierboven en vink <b>Web API</b> aan.</li>
-   <li>Kopieer de <b>Client ID</b> naar het veld hierboven en klik op Koppel Spotify.</li>
-   <li>Open Spotify op je telefoon, laptop of speaker en speel kort iets af, zodat er een actief apparaat is.</li>
-  </ol>
-  <p class="small">Automatisch afspelen vraagt Spotify Premium.</p>
- </div>
- <div class="box hidden" id="sandboxBox">
-  <h2 style="margin-top:0">Spotify in deze weergave</h2>
-  <p>Binnen Claude mag deze pagina geen verbinding maken met Spotify. Na “Volgende nummer” verschijnt daarom de knop <b>Open in Spotify</b>: één tik en het nummer staat klaar in je Spotify-app.</p>
-  <p>Voor volledig automatisch afspelen open je de gehoste versie van deze app.</p>
- </div>
- <h2>Kaartenset</h2>
- <div class="box">
-  <p>Kaartcode: <b id="seedShow"></b>. Alle kaarten worden uit deze code berekend, dus zolang de code gelijk blijft, kloppen uitgeprinte kaarten met de controle.</p>
-  <div class="row">
-   <input id="seedIn" type="number" style="width:160px" aria-label="Kaartcode">
-   <button id="seedSet">Gebruik deze code</button>
-  </div>
-  <p class="small">Verander de code alleen vóór je de kaarten uitdeelt.</p>
- </div>
-</section>
+  <section id="v-lijst" hidden>
+    <p class="muted">Vink een liedje aan als je zelf de volgorde bepaalt (bijvoorbeeld via een Spotify-afspeellijst). Elk liedje opent in Spotify.</p>
+    <div class="row"><input id="q" type="search" placeholder="Zoek titel of artiest" aria-label="Zoek" style="flex:1;max-width:420px"></div>
+    <ul class="songs" id="all"></ul>
+  </section>
 </main>
+<div id="printout"></div>
 
-<div class="print" id="print"></div>
+<dialog id="dlg"><p id="dlgt"></p><div class="row" style="justify-content:flex-end"><button class="alt" id="dlgno">Annuleren</button><button class="red" id="dlgyes">Ja</button></div></dialog>
 
 <script>
 {
-const SONGS=[
-["Dancing Queen","ABBA",1976],["Hotel California","Eagles",1976],["Stayin' Alive","Bee Gees",1977],["Le Freak","Chic",1978],["I Will Survive","Gloria Gaynor",1978],["Don't Stop Me Now","Queen",1978],["Laat me","Ramses Shaffy",1978],["Highway to Hell","AC/DC",1979],["Video Killed the Radio Star","The Buggles",1979],["Another Brick in the Wall, Pt. 2","Pink Floyd",1979],
-["Billie Jean","Michael Jackson",1982],["Africa","Toto",1982],["Eye of the Tiger","Survivor",1982],["Girls Just Want to Have Fun","Cyndi Lauper",1983],["Jump","Van Halen",1984],["Wake Me Up Before You Go-Go","Wham!",1984],["Purple Rain","Prince",1984],["Take On Me","a-ha",1985],["Ik neem je mee","Gerard Joling",1985],["Livin' on a Prayer","Bon Jovi",1986],["Never Gonna Give You Up","Rick Astley",1987],["Sweet Child O' Mine","Guns N' Roses",1987],["Like a Prayer","Madonna",1989],["Pump Up the Jam","Technotronic",1989],
-["Smells Like Teen Spirit","Nirvana",1991],["Rhythm Is a Dancer","Snap!",1992],["No Limit","2 Unlimited",1993],["Mr. Vain","Culture Beat",1993],["Zombie","The Cranberries",1994],["Dromen zijn bedrog","Marco Borsato",1994],["Wonderwall","Oasis",1995],["Gangsta's Paradise","Coolio",1995],["Waterfalls","TLC",1995],["Het is een nacht","Guus Meeuwis & Vagant",1995],["Wannabe","Spice Girls",1996],["Macarena","Los del Río",1996],["15 miljoen mensen","Fluitsma & Van Tijn",1996],["Barbie Girl","Aqua",1997],["Avond","Boudewijn de Groot",1997],["...Baby One More Time","Britney Spears",1998],["I Want It That Way","Backstreet Boys",1999],["Blue (Da Ba Dee)","Eiffel 65",1999],["Sandstorm","Darude",1999],
-["Lose Yourself","Eminem",2002],["Crazy in Love","Beyoncé",2003],["Hey Ya!","Outkast",2003],["In da Club","50 Cent",2003],["Seven Nation Army","The White Stripes",2003],["Toxic","Britney Spears",2003],["Mr. Brightside","The Killers",2004],["Call on Me","Eric Prydz",2004],["Hips Don't Lie","Shakira",2006],["Umbrella","Rihanna",2007],["Sex on Fire","Kings of Leon",2008],["I Gotta Feeling","Black Eyed Peas",2009],["Poker Face","Lady Gaga",2008],
-["Sterrenstof","De Jeugd van Tegenwoordig",2010],["Rolling in the Deep","Adele",2010],["Levels","Avicii",2011],["Mag ik dan bij jou","Claudia de Breij",2011],["Somebody That I Used to Know","Gotye",2011],["Titanium","David Guetta",2011],["Get Lucky","Daft Punk",2013],["Wake Me Up","Avicii",2013],["Animals","Martin Garrix",2013],["Happy","Pharrell Williams",2013],["Uptown Funk","Mark Ronson",2014],["Shape of You","Ed Sheeran",2017],["Despacito","Luis Fonsi",2017],["Zoutelande","BLØF",2017],["Old Town Road","Lil Nas X",2019],
-["Blinding Lights","The Weeknd",2019],["Levitating","Dua Lipa",2020],["As It Was","Harry Styles",2022],["Flowers","Miley Cyrus",2023],["Espresso","Sabrina Carpenter",2024],["Birds of a Feather","Billie Eilish",2024],["Die With A Smile","Lady Gaga",2024],["APT.","ROSÉ",2024]
+const S=[
+["Do They Know It's Christmas?", "Band Aid", "Kerst"],
+["Happy Xmas (War Is Over)", "John Lennon & Yoko Ono", "Kerst"],
+["Wonderful Christmastime", "Paul McCartney", "Kerst"],
+["Let It Snow! Let It Snow! Let It Snow!", "Dean Martin", "Kerst"],
+["It's Beginning to Look a Lot Like Christmas", "Michael Bublé", "Kerst"],
+["Underneath the Tree", "Kelly Clarkson", "Kerst"],
+["Step Into Christmas", "Elton John", "Kerst"],
+["Mistletoe", "Justin Bieber", "Kerst"],
+["Merry Xmas Everybody", "Slade", "Kerst"],
+["Sleigh Ride", "The Ronettes", "Kerst"],
+["Great Balls of Fire", "Jerry Lee Lewis", "Rock-'n-roll · jaren 50"],
+["Blue Suede Shoes", "Carl Perkins", "Rock-'n-roll · jaren 50"],
+["La Bamba", "Ritchie Valens", "Rock-'n-roll · jaren 50"],
+["Kom van dat dak af", "Peter Koelewijn", "Nederpop · jaren 50"],
+["Geef mij maar Amsterdam", "Johnny Jordaan", "Nederlandstalig · jaren 50"],
+["Can't Help Falling in Love", "Elvis Presley", "Pop · jaren 60"],
+["Twist and Shout", "The Beatles", "Rock · jaren 60"],
+["Stand by Me", "Ben E. King", "Soul · jaren 60"],
+["I Got You (I Feel Good)", "James Brown", "Soul · jaren 60"],
+["Ain't No Mountain High Enough", "Marvin Gaye & Tammi Terrell", "Soul · jaren 60"],
+["Little Green Bag", "George Baker Selection", "Nederpop · jaren 60"],
+["Ma Belle Amie", "Tee Set", "Nederpop · jaren 60"],
+["September", "Earth, Wind & Fire", "Funk · jaren 70"],
+["Le Freak", "Chic", "Disco · jaren 70"],
+["Waterloo", "ABBA", "Pop · jaren 70"],
+["Don't Stop Me Now", "Queen", "Rock · jaren 70"],
+["Highway to Hell", "AC/DC", "Rock · jaren 70"],
+["Heart of Glass", "Blondie", "New wave · jaren 70"],
+["Laat me", "Ramses Shaffy", "Nederlandstalig · jaren 70"],
+["Thriller", "Michael Jackson", "Pop · jaren 80"],
+["Wake Me Up Before You Go-Go", "Wham!", "Pop · jaren 80"],
+["Eye of the Tiger", "Survivor", "Rock · jaren 80"],
+["Jump", "Van Halen", "Rock · jaren 80"],
+["Never Gonna Give You Up", "Rick Astley", "Pop · jaren 80"],
+["Pump Up the Jam", "Technotronic", "Dance · jaren 80"],
+["Purple Rain", "Prince", "Pop · jaren 80"],
+["Footloose", "Kenny Loggins", "Pop · jaren 80"],
+["Twilight Zone", "Golden Earring", "Nederpop · jaren 80"],
+["Een beetje verliefd", "André Hazes", "Levenslied · jaren 80"],
+["No Limit", "2 Unlimited", "Dance · jaren 90"],
+["Rhythm Is a Dancer", "Snap!", "Dance · jaren 90"],
+["Zombie", "The Cranberries", "Rock · jaren 90"],
+["Gangsta's Paradise", "Coolio", "Hiphop · jaren 90"],
+["Barbie Girl", "Aqua", "Pop · jaren 90"],
+["Torn", "Natalie Imbruglia", "Pop · jaren 90"],
+["Livin' la Vida Loca", "Ricky Martin", "Latin · jaren 90"],
+["Sandstorm", "Darude", "Dance · jaren 90"],
+["Waterfalls", "TLC", "R&B · jaren 90"],
+["Song 2", "Blur", "Britpop · jaren 90"],
+["Avond", "Boudewijn de Groot", "Nederlandstalig · jaren 90"],
+["15 miljoen mensen", "Fluitsma & Van Tijn", "Nederlandstalig · jaren 90"],
+["Lose Yourself", "Eminem", "Hiphop · jaren 00"],
+["In da Club", "50 Cent", "Hiphop · jaren 00"],
+["Toxic", "Britney Spears", "Pop · jaren 00"],
+["Call on Me", "Eric Prydz", "Dance · jaren 00"],
+["Sex on Fire", "Kings of Leon", "Rock · jaren 00"],
+["Rehab", "Amy Winehouse", "Soul · jaren 00"],
+["Crazy", "Gnarls Barkley", "Soul · jaren 00"],
+["Bloed, zweet en tranen", "André Hazes", "Levenslied · jaren 00"],
+["Alles is liefde", "BLØF", "Nederpop · jaren 00"],
+["Wake Me Up", "Avicii", "Dance · jaren 10"],
+["Titanium", "David Guetta & Sia", "Dance · jaren 10"],
+["Get Lucky", "Daft Punk & Pharrell Williams", "Dance · jaren 10"],
+["Somebody That I Used to Know", "Gotye", "Pop · jaren 10"],
+["Animals", "Martin Garrix", "Dance · jaren 10"],
+["Can't Stop the Feeling!", "Justin Timberlake", "Pop · jaren 10"],
+["Gangnam Style", "PSY", "K-pop · jaren 10"],
+["Zoutelande", "BLØF", "Nederpop · jaren 10"],
+["Sterrenstof", "De Jeugd van Tegenwoordig", "Nederhop · jaren 10"],
+["Mag ik dan bij jou", "Claudia de Breij", "Nederlandstalig · jaren 10"],
+["Levitating", "Dua Lipa", "Pop · jaren 20"],
+["Birds of a Feather", "Billie Eilish", "Pop · jaren 20"],
+["Die With A Smile", "Lady Gaga & Bruno Mars", "Pop · jaren 20"],
+["Anti-Hero", "Taylor Swift", "Pop · jaren 20"],
+["Calm Down", "Rema & Selena Gomez", "Afrobeats · jaren 20"]
 ];
-const N=SONGS.length, CARDS=30, PLAYERS=10;
-const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const shuffle=(arr,r)=>{const x=arr.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
-const store={get(k,d){try{const v=localStorage.getItem('mb_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('mb_'+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem('mb_'+k)}catch{}}};
+const N=S.length,CARDS=30,PER=3,PLAYERS=10;
+// vaste seed: de kaarten zijn altijd hetzelfde, ook in de geprinte PDF
+let seed=20261226;
+const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const cards=[];
+for(let k=0;k<CARDS;k++){const p=[...Array(N).keys()];for(let i=p.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}const c=p.slice(0,24);c.splice(12,0,-1);cards.push(c)}
+const LINES=[];for(let i=0;i<5;i++){LINES.push([0,1,2,3,4].map(j=>i*5+j));LINES.push([0,1,2,3,4].map(j=>j*5+i))}LINES.push([0,6,12,18,24],[4,8,12,16,20]);
 
-let S={seed:2026,deck:null,pos:-1,names:Array(PLAYERS).fill(''),rule:'1',hidden:false};
-const sandbox=!!window.claude||/claude/.test(location.hostname)||location.protocol==='file:';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const spUrl=i=>'https://open.spotify.com/search/'+encodeURIComponent(S[i][0]+' '+S[i][1]);
+const $=id=>document.getElementById(id);
 
-/* ---------- kaarten ---------- */
-let cards=[];
-function makeCards(){cards=[];for(let c=1;c<=CARDS;c++){const pick=shuffle([...Array(N).keys()],rng(S.seed*1000+c)).slice(0,24);pick.splice(12,0,-1);cards.push(pick)}}
-const LINES=(()=>{const L=[];for(let i=0;i<5;i++){L.push([0,1,2,3,4].map(j=>i*5+j));L.push([0,1,2,3,4].map(j=>j*5+i))}L.push([0,6,12,18,24],[4,8,12,16,20]);return L})();
-const playedSet=()=>new Set(S.deck?S.deck.slice(0,S.pos+1):[]);
-function evalCard(c,ps){const card=cards[c-1];const hit=card.map(v=>v===-1||ps.has(v));const full=LINES.filter(l=>l.every(i=>hit[i]));const need=S.rule==='12'?12:+S.rule;const best=Math.min(...LINES.map(l=>l.filter(i=>!hit[i]).length));return{hit,full,bingo:full.length>=need,best}}
-const owner=c=>{const p=Math.ceil(c/3);return S.names[p-1]?.trim()||'Speler '+p};
-function cardHTML(c,ps,mark){const e=ps?evalCard(c,ps):null;const lineCells=new Set(e?e.full.flat():[]);
- return `<div class="card"><h3><span>Kaart ${c}</span><span class="small">${esc(owner(c))}</span></h3><div class="grid5">${cards[c-1].map((v,i)=>v===-1?'<div class="cell free">BINGO</div>':`<div class="cell${mark&&e.hit[i]?' hit':''}${mark&&lineCells.has(i)?' line':''}"><b>${esc(SONGS[v][0])}</b><span>${esc(SONGS[v][1])}</span></div>`).join('')}</div></div>`}
+let st={v:2,drawn:[],mode:'1',names:[],view:'spel'};
+const save=()=>{try{localStorage.setItem('kerstbingo-ronde2',JSON.stringify(st))}catch(e){}};
+const owner=c=>Math.floor(c/PER);
+const pname=p=>st.names[p]?.trim()||('Speler '+(p+1));
 
-/* ---------- spel ---------- */
-function newDeck(){S.deck=shuffle([...Array(N).keys()],rng(Date.now()%1e9));S.pos=-1}
-function render(){
- const ps=playedSet(), cur=S.pos>=0?SONGS[S.deck[S.pos]]:null;
- $('nowNr').textContent=cur?`Nummer ${S.pos+1} van ${N}`:'Nog geen nummer gespeeld';
- $('nowTitle').textContent=cur?(S.hidden?'••••••':cur[0]):'Klik op “Volgende nummer”';
- $('nowArtist').textContent=cur?(S.hidden?'Titel verborgen':`${cur[1]} · ${cur[2]}`):'De app kiest een willekeurig nummer en start het op Spotify.';
- $('hide').textContent=S.hidden?'Titel tonen':'Titel verbergen';
- $('next').disabled=S.pos>=N-1;
- const link=$('openLink');
- if(cur&&(sandbox||!token())){link.href='https://open.spotify.com/search/'+encodeURIComponent(cur[0]+' '+cur[1]);link.classList.remove('hidden')}else link.classList.add('hidden');
- $('playedHead').textContent=`Gespeeld (${S.pos+1} van ${N})`;
- $('played').innerHTML=S.deck.slice(0,S.pos+1).map((v,i)=>[v,i]).reverse().map(([v,i])=>`<li><span class="n">${i+1}</span><b>${esc(SONGS[v][0])}</b>${esc(SONGS[v][1])} · ${SONGS[v][2]}</li>`).join('');
- const winners=[];const ov=[];
- for(let c=1;c<=CARDS;c++){const e=evalCard(c,ps);if(e.bingo)winners.push(c);ov.push([c,e])}
- $('alert').textContent=winners.length?`Mogelijke bingo op kaart ${winners.map(c=>`${c} (${owner(c)})`).join(', ')}`:'';
- ov.sort((a,b)=>(b[1].bingo-a[1].bingo)||(b[1].full.length-a[1].full.length)||(a[1].best-b[1].best)||a[0]-b[0]);
- $('overview').innerHTML=ov.map(([c,e])=>`<li style="list-style:none" class="box"><b>Kaart ${c} · ${esc(owner(c))}</b>${e.bingo?'<span style="color:var(--ok);font-weight:800">BINGO</span>':`${e.full.length} lijn(en) vol · beste lijn mist nog ${e.best}`}</li>`).join('');
- $('rule').value=S.rule;
- if($('cardNo').value)check(false);
- save();
+function score(ci){
+  const set=new Set(st.drawn),c=cards[ci],hit=c.map(x=>x<0||set.has(x));
+  const full=LINES.filter(l=>l.every(i=>hit[i]));
+  const miss=LINES.map(l=>l.filter(i=>!hit[i]));
+  const best=st.mode==='2'?Math.min(...miss.flatMap((a,i)=>miss.slice(i+1).map(b=>new Set([...a,...b]).size))):Math.min(...miss.map(a=>a.length));
+  const nhit=hit.filter(Boolean).length;
+  const m=st.mode;
+  const win=m==='25'?nhit===25:full.length>=+m;
+  const need=m==='25'?25-nhit:best;
+  return{hit,full,win,need,nhit};
 }
-function save(){store.set('state',S);window.claude?.hot?.snapshot?.(()=>S)}
-function check(scroll){const c=+$('cardNo').value;if(!(c>=1&&c<=CARDS)){$('verdict').innerHTML='<p>Vul een kaartnummer van 1 tot 30 in.</p>';$('checkCard').innerHTML='';return}
- const ps=playedSet(),e=evalCard(c,ps);const need=S.rule==='12'?'volle kaart':S.rule==='2'?'2 lijnen':'1 lijn';
- $('verdict').innerHTML=`<div class="verdict ${e.bingo?'yes':'no'}">${e.bingo?'Ja, BINGO!':'Nee, geen bingo'}</div><p>Kaart ${c} van ${esc(owner(c))}: ${e.full.length} volle lijn(en), nodig: ${need}. ${e.hit.filter(Boolean).length-1} van 24 nummers gespeeld.</p>`;
- $('checkCard').innerHTML=cardHTML(c,ps,true);if(scroll&&innerWidth<760)$('verdict').scrollIntoView({behavior:'smooth'})}
 
-/* ---------- Spotify (Web API, PKCE) ---------- */
-const REDIR=location.origin+location.pathname.replace(/index\.html$/,'');
-const token=()=>store.get('tok',null);
-function setStatus(t){$('status').textContent=t}
-const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-async function connect(){
- const id=$('clientId').value.trim();if(!id){$('conn').textContent='Vul eerst je Client ID in.';return}
- store.set('cid',id);
- const ver=b64u(crypto.getRandomValues(new Uint8Array(48)));store.set('ver',ver);
- const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
- const p=new URLSearchParams({client_id:id,response_type:'code',redirect_uri:REDIR,code_challenge_method:'S256',code_challenge:ch,scope:'user-modify-playback-state user-read-playback-state'});
- location.href='https://accounts.spotify.com/authorize?'+p;
+function cardHTML(ci,showHits){
+  const r=score(ci),winCells=new Set(r.full.flat());
+  return `<div class="bcard"><div class="hd"><b>Kerstbingo 2</b><span>${esc(pname(owner(ci)))} · kaart ${ci+1}</span></div><div class="g">${cards[ci].map((x,i)=>x<0?'<div class="c free">VRIJ<small>kerstster</small></div>':`<div class="c${showHits&&r.hit[i]?' hit':''}${showHits&&winCells.has(i)?' win':''}">${esc(S[x][0])}<small>${esc(S[x][1])}</small></div>`).join('')}</div></div>`;
 }
-async function tokenReq(body){
- const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(body)});
- const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||'token');
- const old=token()||{};store.set('tok',{a:j.access_token,r:j.refresh_token||old.r,exp:Date.now()+(j.expires_in-60)*1000});
+
+function renderNow(){
+  const d=st.drawn,last=d[d.length-1];
+  $('now').innerHTML=last===undefined
+    ?'<div class="n">Klik op de knop om te beginnen</div><h2>Klaar voor de kerstbingo?</h2><div class="row"><button id="draw">Trek eerste liedje</button></div>'
+    :`<div class="n">Liedje ${d.length} van ${N}</div><h2>${esc(S[last][0])}</h2><div class="a">${esc(S[last][1])}</div><div class="n" style="margin-top:6px">${esc(S[last][2])}</div><div class="row">${SP.ok()?'<button class="sp" id="spplay" style="border:0">▶ Speel op Spotify</button>':`<a class="sp" href="${spUrl(last)}" target="_blank" rel="noopener">▶ Zoek op Spotify</a>`}${d.length<N?'<button id="draw">Volgend liedje</button>':''}</div>`;
+  const wins=cards.map((_,i)=>i).filter(i=>score(i).win);
+  $('stat').innerHTML=`<div><b>${d.length}</b><span>gespeeld</span></div><div><b>${N-d.length}</b><span>nog over</span></div><div><b style="color:var(--red)">${wins.length}</b><span>kaarten met bingo</span></div>`;
+  $('leaders').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':r.need===1?' c1':''}" data-c="${i}" title="${esc(pname(owner(i)))}">${i+1}</button>`}).join('');
+  $('played').innerHTML=d.slice().reverse().map((x,k)=>`<li><span class="num">${d.length-k}</span><span style="flex:1"><span class="t">${esc(S[x][0])}</span> <span class="ar">${esc(S[x][1])}</span></span><a href="${spUrl(x)}" target="_blank" rel="noopener">Spotify</a></li>`).join('')||'<li class="muted">Nog niets gespeeld.</li>';
 }
-async function handleRedirect(){
- const q=new URLSearchParams(location.search);if(!q.has('code')&&!q.has('error'))return;
- history.replaceState(null,'',location.pathname+location.hash);
- if(q.has('error')){$('conn').textContent='Koppelen geannuleerd: '+q.get('error');return}
- try{await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:REDIR,client_id:store.get('cid',''),code_verifier:store.get('ver','')});store.del('ver')}
- catch(e){$('conn').textContent='Koppelen mislukt: '+e.message}
+function renderList(){
+  const q=$('q').value.toLowerCase(),set=new Set(st.drawn);
+  $('all').innerHTML=S.map((s,i)=>[s,i]).filter(([s])=>!q||(s[0]+' '+s[1]).toLowerCase().includes(q)).map(([s,i])=>`<li class="${set.has(i)?'on':''}"><span class="num">${i+1}</span><label><input type="checkbox" data-s="${i}" ${set.has(i)?'checked':''}><span><span class="t">${esc(s[0])}</span><br><span class="ar">${esc(s[1])} · ${esc(s[2])}</span></span></label><a href="${spUrl(i)}" target="_blank" rel="noopener">Spotify</a></li>`).join('');
 }
-async function api(path,opt={},retry=true){
- let t=token();if(!t)throw new Error('Niet gekoppeld met Spotify');
- if(Date.now()>t.exp){await tokenReq({grant_type:'refresh_token',refresh_token:t.r,client_id:store.get('cid','')});t=token()}
- const r=await fetch('https://api.spotify.com/v1'+path,{...opt,headers:{Authorization:'Bearer '+t.a,'Content-Type':'application/json'}});
- if(r.status===401&&retry){store.set('tok',{...t,exp:0});return api(path,opt,false)}
- if(r.status===204||r.status===202)return null;
- const txt=await r.text();const j=txt?JSON.parse(txt):null;
- if(!r.ok){const e=new Error(j?.error?.message||('Fout '+r.status));e.status=r.status;e.reason=j?.error?.reason;throw e}
- return j;
+function renderCheck(ci){
+  $('allchips').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':''}" data-k="${i}">${i+1}</button>`}).join('');
+  if(ci==null){$('result').innerHTML='';return}
+  const r=score(ci),lbl={'1':'1 lijn','2':'2 lijnen','25':'volle kaart'}[st.mode];
+  const v=r.win
+    ?`<div class="verdict yes">BINGO! Kaart ${ci+1} van ${esc(pname(owner(ci)))} is goed.<small>${st.mode==='25'?'Alle 25 vakjes zijn gespeeld.':r.full.length+' volle lijn(en) — spelvorm: '+lbl+'. Goud omrande vakjes vormen de lijn.'}</small></div>`
+    :`<div class="verdict no">Nee, nog geen bingo op kaart ${ci+1} (${esc(pname(owner(ci)))}).<small>Spelvorm: ${lbl}. Nog minimaal ${r.need} liedje${r.need===1?'':'s'} nodig. ${r.nhit-1} van 24 liedjes gespeeld.</small></div>`;
+  $('result').innerHTML=v+`<div style="max-width:640px">${cardHTML(ci,true)}</div>`;
+  $('cardno').value=ci+1;
 }
-const uriCache=store.get('uris',{});
-async function findUri(i){
- if(uriCache[i])return uriCache[i];
- const [t,a]=SONGS[i];
- let j=await api('/search?type=track&limit=1&market=from_token&q='+encodeURIComponent(`track:${t} artist:${a}`));
- let tr=j?.tracks?.items?.[0];
- if(!tr){j=await api('/search?type=track&limit=1&market=from_token&q='+encodeURIComponent(t+' '+a));tr=j?.tracks?.items?.[0]}
- if(!tr)throw new Error('Nummer niet gevonden op Spotify');
- uriCache[i]=tr.uri;store.set('uris',uriCache);return tr.uri;
+function renderPlayers(){
+  $('names').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<label>Kaart ${p*3+1}–${p*3+3}<input id="nm${p}" data-p="${p}" value="${esc(st.names[p]||'')}" placeholder="Speler ${p+1}"></label>`).join('');
+  renderWho();
 }
-async function play(i){
- if(sandbox||!token())return;
- setStatus('Bezig met starten op Spotify…');
- try{
-  const uri=await findUri(i);
-  try{await api('/me/player/play',{method:'PUT',body:JSON.stringify({uris:[uri]})})}
-  catch(e){
-   if(e.status!==404)throw e;
-   const d=await api('/me/player/devices');const dev=d?.devices?.[0];
-   if(!dev)throw new Error('Geen actief Spotify-apparaat. Open Spotify en speel kort iets af, probeer dan “Opnieuw afspelen”.');
-   await api('/me/player/play?device_id='+dev.id,{method:'PUT',body:JSON.stringify({uris:[uri]})});
+function renderWho(){
+  const w=$('who'),cur=w.value||'0';
+  w.innerHTML=[...Array(PLAYERS).keys()].map(p=>`<option value="${p}">${esc(pname(p))}</option>`).join('');w.value=cur;
+  $('pcards').innerHTML=[0,1,2].map(k=>cardHTML(+w.value*3+k,true)).join('');
+}
+function renderAll(){renderNow();renderList();renderCheck(checking);if(st.view==='kaarten')renderWho()}
+let checking=null;
+
+function show(v){st.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='v-'+v);if(v==='kaarten')renderWho();save()}
+
+function ask(t,fn){$('dlgt').textContent=t;const d=$('dlg');d.showModal();$('dlgyes').onclick=()=>{d.close();fn()};$('dlgno').onclick=()=>d.close()}
+
+function draw(){const left=[...Array(N).keys()].filter(i=>!st.drawn.includes(i));if(!left.length)return;const pick=left[Math.floor(Math.random()*left.length)];st.drawn.push(pick);save();renderAll();if(SP.ok()&&SP.auto())SP.play(pick)}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='draw')draw();
+  else if(t.id==='spplay'){const d=st.drawn;if(d.length)SP.play(d[d.length-1])}
+  else if(t.dataset.v)show(t.dataset.v);
+  else if(t.dataset.c){checking=+t.dataset.c;show('check');renderCheck(checking)}
+  else if(t.dataset.k){checking=+t.dataset.k;renderCheck(checking)}
+});
+$('checkbtn').onclick=()=>{const n=parseInt($('cardno').value,10);if(n>=1&&n<=CARDS){checking=n-1;renderCheck(checking)}else $('result').innerHTML='<div class="verdict no">Vul een kaartnummer van 1 t/m 30 in.</div>'};
+$('cardno').addEventListener('keydown',e=>{if(e.key==='Enter')$('checkbtn').click()});
+$('undo').onclick=()=>{if(st.drawn.length){st.drawn.pop();save();renderAll()}};
+$('reset').onclick=()=>ask('Nieuw spel starten? Alle gespeelde liedjes worden gewist. Namen blijven bewaard.',()=>{st.drawn=[];checking=null;$('cardno').value='';save();renderAll()});
+$('mode').onchange=e=>{st.mode=e.target.value;save();renderAll()};
+$('q').oninput=renderList;
+$('all').addEventListener('change',e=>{const i=+e.target.dataset.s;if(e.target.checked){if(!st.drawn.includes(i))st.drawn.push(i)}else st.drawn=st.drawn.filter(x=>x!==i);save();renderAll()});
+$('names').addEventListener('input',e=>{const p=e.target.dataset.p;if(p==null)return;st.names[p]=e.target.value;save();renderWho();renderNow()});
+$('who').onchange=renderWho;
+
+// ---- Spotify: koppelen (PKCE), automatisch afspelen, afspeellijst maken ----
+const SP=(()=>{
+  const KEY='kb2_sp',API='https://api.spotify.com/v1',ACC='https://accounts.spotify.com';
+  const SCOPES='user-read-playback-state user-modify-playback-state playlist-modify-private playlist-modify-public';
+  const redirect=location.origin+location.pathname.replace(/index\.html$/,'');
+  const onClaude=/claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname)||location.protocol==='file:';
+  let c={};try{c=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
+  if(!c.cid){try{c.cid=JSON.parse(localStorage.getItem('kb_sp')||'{}').cid}catch(e){}}
+  c.auto??=true;c.uris??={};
+  let msg='',err=false,devices=[],busy=false,refreshing=null,turn=0;
+  const unlink=()=>{c={auto:c.auto,uris:c.uris,cid:c.cid,pl:c.pl,dev:c.dev};keep();renderNow()};
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const say=(m,e)=>{msg=m;err=!!e;draw()};
+  const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  async function login(){
+    const id=(document.getElementById('spcid')?.value||c.cid||'').trim();
+    if(!/^[0-9a-f]{32}$/i.test(id)){const typed=id;say('Plak eerst de Client ID (32 tekens) uit je Spotify-dashboard.',true);document.getElementById('spcid').value=typed;return}
+    c.cid=id;const v=b64(crypto.getRandomValues(new Uint8Array(48)));c.ver=v;keep();
+    const ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+    location.href=ACC+'/authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:redirect,code_challenge_method:'S256',code_challenge:ch,scope:SCOPES});
   }
-  setStatus('Speelt nu op Spotify');
- }catch(e){setStatus(e.reason==='PREMIUM_REQUIRED'?'Automatisch afspelen vraagt Spotify Premium.':e.message)}
-}
-async function pause(){if(sandbox||!token()){setStatus('Pauzeer in je Spotify-app.');return}try{await api('/me/player/pause',{method:'PUT'});setStatus('Gepauzeerd')}catch(e){setStatus(e.message)}}
-async function showConn(){
- $('redir').textContent=REDIR;$('clientId').value=store.get('cid','');
- $('apiBox').classList.toggle('hidden',sandbox);$('sandboxBox').classList.toggle('hidden',!sandbox);
- if(sandbox)return;
- if(!token()){$('conn').textContent='Niet gekoppeld.';return}
- try{const me=await api('/me');$('conn').textContent=`Gekoppeld als ${me.display_name||me.id}${me.product==='premium'?'':' (geen Premium: automatisch afspelen werkt niet)'}`}
- catch(e){$('conn').textContent='Koppeling verlopen, koppel opnieuw.'}
-}
+  async function tokenReq(body){
+    const r=await fetch(ACC+'/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:c.cid,...body})});
+    const j=await r.json();if(!r.ok){const e=new Error(j.error_description||j.error||r.status);if(j.error==='invalid_grant'){e.status=401}throw e}
+    c.at=j.access_token;c.exp=Date.now()+(j.expires_in-60)*1000;if(j.refresh_token)c.rt=j.refresh_token;keep();
+  }
+  async function token(){if(!c.at)throw new Error('niet gekoppeld');if(Date.now()>c.exp){refreshing??=tokenReq({grant_type:'refresh_token',refresh_token:c.rt}).finally(()=>refreshing=null);await refreshing}return c.at}
+  async function api(path,opt={},tries=0){
+    const r=await fetch(path.startsWith('http')?path:API+path,{...opt,headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'}});
+    if(r.status===204)return null;
+    if(r.status===429&&tries<4){await wait(Math.min(30,+r.headers.get('Retry-After')||3)*1000);return api(path,opt,tries+1)}
+    const j=await r.json().catch(()=>null);
+    if(!r.ok){const e=new Error(j?.error?.message||('Spotify gaf fout '+r.status));e.status=r.status;e.reason=j?.error?.reason;throw e}
+    return j;
+  }
+  const first=a=>a.split(/ & | ft\. /)[0];
+  const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  // kiest de studioversie van de juiste artiest, geen live-, karaoke- of coverversie
+  function best(items,t,a){
+    const nt=norm(t),na=norm(first(a));let top=null,ts=0;
+    for(const x of items){
+      const n=norm(x.name),ar=(x.artists||[]).map(y=>norm(y.name));
+      if(!ar.some(y=>y===na||y.includes(na)||na.includes(y)))continue;
+      if(!n.includes(nt)&&!nt.includes(n))continue;
+      let p=10+(n===nt?3:0);
+      if(/\b(live|karaoke|instrumental|remix|acoustic|demo|sped up|slowed|mix)\b/.test(n.replace(nt,'')))p-=6;
+      if(/\blive\b|karaoke/.test(norm(x.album?.name||'')))p-=4;
+      if(p>ts){ts=p;top=x}
+    }
+    return top;
+  }
+  async function uri(i){
+    const [t,a]=S[i],key=t+'|'+a;
+    if(c.uris[key])return c.uris[key];
+    for(const q of[`track:${t} artist:${first(a)}`,`${t} ${first(a)}`]){
+      const j=await api('/search?'+new URLSearchParams({q,type:'track',limit:'10'}));
+      const u=best((j?.tracks?.items||[]).filter(Boolean),t,a)?.uri;if(u){c.uris[key]=u;keep();return u}
+    }
+    const e=new Error('“'+t+'” niet gevonden op Spotify');e.missing=true;throw e;
+  }
+  async function loadDevices(){const j=await api('/me/player/devices');devices=j?.devices||[];if(!devices.some(d=>d.id===c.dev))c.dev=(devices.find(d=>d.is_active)||devices[0])?.id;keep();draw()}
+  const problem=(e,what)=>{
+    if(e.status===401){unlink();return say('De koppeling is verlopen. Klik opnieuw op “Koppel Spotify”.',true)}
+    if(e.reason==='PREMIUM_REQUIRED'||/premium/i.test(e.message))return say('Spotify staat dit alleen toe met Spotify Premium. Gebruik anders de Spotify-links in de lijst.',true);
+    say(what+' lukte niet: '+e.message,true);
+  };
+  const NODEV='Geen actief Spotify-apparaat gevonden. Open Spotify, speel kort iets af en klik op “Apparaten vernieuwen”.';
+  async function play(i){
+    const me=++turn; // klik je snel door, dan telt alleen het laatste liedje
+    try{
+      say('Zoeken op Spotify…');
+      const u=await uri(i);
+      for(let k=0;k<2;k++){
+        if(!c.dev||k)await loadDevices();
+        if(me!==turn)return;
+        if(!c.dev)return say(NODEV,true);
+        try{await api('/me/player/play?device_id='+encodeURIComponent(c.dev),{method:'PUT',body:JSON.stringify({uris:[u]})});break}
+        catch(e){if(e.status!==404)throw e;if(k)return say(NODEV,true)}
+      }
+      if(me===turn)say('▶ Speelt nu: '+S[i][0]+' – '+S[i][1]);
+    }catch(e){if(me===turn)problem(e,'Afspelen')}
+  }
+  async function playlist(){
+    if(busy)return;busy=true;
+    try{
+      const us=[],mis=[];
+      for(let i=0;i<N;i++){say('Liedjes zoeken op Spotify… '+(i+1)+' van '+N);try{us.push(await uri(i))}catch(e){if(!e.missing)throw e;mis.push(S[i][0])}}
+      if(!us.length)throw new Error('geen liedjes gevonden');
+      say('Afspeellijst aanmaken…');
+      const pl=await api('/me/playlists',{method:'POST',body:JSON.stringify({name:'Kerstbingo 2 van Lith 2026',description:'Liedjes uit de Kerstbingo 2-app',public:false})});
+      const b=JSON.stringify({uris:us});
+      try{await api('/playlists/'+pl.id+'/items',{method:'POST',body:b})}catch(e){if(![403,404,405].includes(e.status))throw e;await api('/playlists/'+pl.id+'/tracks',{method:'POST',body:b})}
+      c.pl=pl.external_urls?.spotify||('https://open.spotify.com/playlist/'+pl.id);keep();
+      busy=false;say('Afspeellijst gemaakt met '+us.length+' van '+N+' liedjes.'+(mis.length?' Niet gevonden: '+mis.join(', ')+'.':''));
+    }catch(e){busy=false;problem(e,'Afspeellijst maken')}
+  }
+  function draw(){
+    const el=document.getElementById('spbody');if(!el)return;
+    if(onClaude){el.innerHTML='<p class="hint">Automatisch afspelen werkt in de app op <a href="https://kayvanlith.github.io/Muziekbingo-Kay/" target="_blank" rel="noopener">kayvanlith.github.io/Muziekbingo-Kay</a>. Hier gebruik je de Spotify-link bij elk liedje.</p>';return}
+    const st=msg?`<div class="spst${err?' err':''}">${esc(msg)}</div>`:'';
+    if(!c.at){
+      el.innerHTML=`<p class="hint">Koppel je Spotify (Premium nodig) en elk getrokken liedje speelt automatisch af.</p>
+      <details${c.cid?'':' open'}><summary style="cursor:pointer;min-height:32px">Eenmalig instellen (5 minuten)</summary><ol class="hint" style="padding-left:20px">
+      <li>Ga naar <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> en log in met je Spotify-account.</li>
+      <li>Klik op <b>Create app</b>. Naam: Kerstbingo. Bij <b>Redirect URI</b> plak je precies:<br><code>${esc(redirect)}</code><br>Heb je de app al van de eerste Kerstbingo? Open hem, kies <b>Edit settings</b> en voeg deze Redirect URI erbij.</li>
+      <li>Vink <b>Web API</b> aan, ga akkoord en sla op.</li>
+      <li>Kopieer de <b>Client ID</b> en plak hem hieronder.</li></ol></details>
+      <div class="row" style="margin-top:8px"><input id="spcid" placeholder="Client ID" value="${esc(c.cid||'')}" style="flex:1;min-width:200px" autocomplete="off" spellcheck="false"><button id="splogin" style="background:#1db954;color:#06210f">Koppel Spotify</button></div>${st}`;
+    }else{
+      el.innerHTML=`${st||'<div class="spst">Gekoppeld met Spotify.</div>'}
+      <label class="row" style="gap:8px;cursor:pointer;min-height:44px"><input type="checkbox" id="spauto" ${c.auto?'checked':''} style="width:20px;height:20px;min-height:auto;accent-color:var(--red)"> Automatisch afspelen als ik een liedje trek</label>
+      <div class="row"><select id="spdev" aria-label="Apparaat" style="flex:1;min-width:180px">${devices.length?devices.map(d=>`<option value="${esc(d.id)}" ${d.id===c.dev?'selected':''}>${esc(d.name)} (${esc(d.type)})</option>`).join(''):'<option value="">Geen apparaat gevonden</option>'}</select><button class="alt" id="spdevs">Apparaten vernieuwen</button></div>
+      <p class="hint">Open Spotify eerst op het apparaat waar de muziek uit moet komen (telefoon, laptop of speaker).</p>
+      <div class="row" style="margin-top:6px"><button class="alt" id="sppl"${busy?' disabled':''}>Maak afspeellijst met alle ${N} liedjes</button>${c.pl?`<a class="sp" href="${esc(c.pl)}" target="_blank" rel="noopener">Open afspeellijst</a>`:''}<button class="alt" id="spout">Ontkoppel</button></div>`;
+    }
+  }
+  async function init(){
+    draw();if(onClaude)return;
+    const q=new URLSearchParams(location.search);
+    if(q.get('code')&&c.ver){
+      history.replaceState(null,'',redirect);
+      try{say('Koppelen…');await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:redirect,code_verifier:c.ver});delete c.ver;keep();say('Gekoppeld met Spotify.');renderNow()}
+      catch(e){say('Koppelen lukte niet: '+e.message+'. Controleer of de Redirect URI precies klopt.',true)}
+    }else if(q.get('error')){history.replaceState(null,'',redirect);say('Koppelen geannuleerd ('+q.get('error')+').',true)}
+    if(c.at)loadDevices().catch(e=>problem(e,'Apparaten ophalen'));
+  }
+  document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;
+    if(id==='splogin')login();
+    else if(id==='spdevs')loadDevices().then(()=>say(devices.length?devices.length+(devices.length===1?' apparaat':' apparaten')+' gevonden.':'Geen apparaat gevonden. Open Spotify en speel kort iets af.',!devices.length)).catch(e=>problem(e,'Apparaten ophalen'));
+    else if(id==='sppl'){if(c.pl)ask('Je hebt al een afspeellijst gemaakt. Nog een nieuwe maken?',playlist);else playlist()}
+    else if(id==='spout'){unlink();msg='';draw()}
+  });
+  document.addEventListener('change',e=>{if(e.target.id==='spauto'){c.auto=e.target.checked;keep()}if(e.target.id==='spdev'){c.dev=e.target.value;keep()}});
+  return{init,play,ok:()=>!onClaude&&!!c.at,auto:()=>c.auto};
+})();
 
-/* ---------- views ---------- */
-const VIEWS=['spel','controle','kaarten','spotify'];
-function route(){let h=location.hash.slice(1);let card=/^kaart-(\d+)$/.exec(h);
- if(card){$('cardNo').value=card[1];h='controle'}
- if(!VIEWS.includes(h))h='spel';
- VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
- document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
- if(h==='kaarten')renderCards();if(h==='controle')check(false);
-}
-function renderCards(){
- $('setLabel').textContent='· kaartcode '+S.seed;
- $('names').innerHTML=S.names.map((n,i)=>`<label>Speler ${i+1} · kaart ${i*3+1}–${i*3+3}<input id="name${i}" value="${esc(n)}" placeholder="Naam"></label>`).join('');
- $('cards').innerHTML=cards.map((_,i)=>cardHTML(i+1)).join('');
- $('print').innerHTML=S.names.map((_,p)=>`<div class="page">${[1,2,3].map(k=>cardHTML(p*3+k)).join('')}</div>`).join('');
-}
-
-/* ---------- events ---------- */
-$('next').onclick=()=>{if(S.pos>=N-1)return;S.pos++;setStatus('');render();play(S.deck[S.pos])};
-$('replay').onclick=()=>{if(S.pos>=0)play(S.deck[S.pos])};
-$('pause').onclick=pause;
-$('undo').onclick=()=>{if(S.pos>=0){S.pos--;setStatus('Laatste nummer teruggezet');render()}};
-$('hide').onclick=()=>{S.hidden=!S.hidden;render()};
-let armed=0;$('newGame').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$('newGame').textContent='Zeker? Klik nogmaals';setTimeout(()=>$('newGame').textContent='Nieuw spel',4000);return}newDeck();$('newGame').textContent='Nieuw spel';setStatus('Nieuw spel gestart, kaarten blijven gelijk');render()};
-$('checkBtn').onclick=()=>check(true);
-$('cardNo').onkeydown=e=>{if(e.key==='Enter')check(true)};
-$('rule').onchange=e=>{S.rule=e.target.value;render();check(false)};
-$('names').oninput=e=>{const i=+e.target.id.slice(4);S.names[i]=e.target.value;save();$('print').innerHTML=S.names.map((_,p)=>`<div class="page">${[1,2,3].map(k=>cardHTML(p*3+k)).join('')}</div>`).join('')};
-$('names').onchange=()=>{renderCards();render()};
-$('printBtn').onclick=()=>{renderCards();try{window.print()}catch{}};
-$('connect').onclick=connect;
-$('disconnect').onclick=()=>{store.del('tok');showConn()};
-$('seedSet').onclick=()=>{const v=parseInt($('seedIn').value,10);if(!v)return;S.seed=v;$('seedShow').textContent=v;makeCards();renderCards();render()};
-addEventListener('hashchange',route);
-
-/* ---------- start ---------- */
 function start(d){
- const saved=(d&&d.deck)?d:store.get('state',null);
- if(saved&&Array.isArray(saved.deck)&&saved.deck.length===N)S={...S,...saved};
- if(!S.deck)newDeck();
- $('seedShow').textContent=S.seed;$('seedIn').value=S.seed;
- makeCards();render();route();
- handleRedirect().then(showConn);
+  try{const ls=JSON.parse(localStorage.getItem('kerstbingo-ronde2')||'null');if(ls)st={...st,...ls}}catch(e){}
+  if(d&&d.drawn&&d.v===2)st={...st,...d};
+  $('mode').value=st.mode;
+  if(location.hash==='#print'){
+    document.body.classList.add('print');
+    $('printout').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<div class="pg"><div class="who">${esc(pname(p))}<span>Kerstbingo 2 · kaart ${p*3+1}, ${p*3+2} en ${p*3+3}</span></div>${[0,1,2].map(k=>cardHTML(p*3+k,false)).join('')}</div>`).join('');
+    return;
+  }
+  renderPlayers();renderAll();show(st.view||'spel');SP.init();
 }
+window.claude?.hot?.snapshot?.(()=>st);
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>

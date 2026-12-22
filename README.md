@@ -1,18 +1,25 @@
-# Muziekbingo-Kay
+# Kerstbingo 2
 
-Muziekbingo voor 10 spelers met elk 3 kaarten (30 kaarten van 5×5) en 79 nummers uit de afgelopen 50 jaar.
+Tweede ronde: muziekbingo met 75 andere liedjes (jaren 50 tot nu, plus kerstklassiekers) en 30 kaarten: 10 spelers × 3.
 
-**App:** https://kayvanlith.github.io/Muziekbingo-Kay/
+**Open de app:** https://kayvanlith.github.io/Muziekbingo-Kay/
 
-## Functies
-- **Spel**: "Volgende nummer" kiest een willekeurig nummer en start het automatisch op Spotify.
-- **Controleer kaart**: vul een kaartnummer in en zie direct of het bingo is (1 lijn, 2 lijnen of volle kaart).
-- **Kaarten**: namen invullen en per speler een pagina met 3 kaarten afdrukken.
+## Vooraf
+1. Print [`Kerstbingo-2-kaarten.pdf`](Kerstbingo-2-kaarten.pdf) op A4: één vel per speler, met 3 kaarten.
+2. Kies één apparaat voor de spelleider. Het spel en de Spotify-koppeling worden alleen dáár bewaard.
+3. Vul bij **Kaarten & spelers** de namen in. Speler 1 heeft kaart 1–3, speler 2 kaart 4–6, enzovoort.
+4. Koppel Spotify (Premium nodig) in het blok **Spotify-koppeling** op het tabblad Spelen. De stappen staan in de app. Gebruik je dezelfde Spotify-app als bij de eerste Kerstbingo? Voeg dan in het Spotify-dashboard de Redirect URI `https://kayvanlith.github.io/Muziekbingo-Kay/` toe.
+5. Zet in de Spotify-app **Autoplay** uit, anders speelt Spotify na een bingoliedje zelf iets anders.
 
-## Spotify koppelen (eenmalig)
-1. Ga naar https://developer.spotify.com/dashboard en kies **Create app**.
-2. Redirect URI: `https://kayvanlith.github.io/Muziekbingo-Kay/` en vink **Web API** aan.
-3. Kopieer de **Client ID** naar de app (tab "Spotify & instellingen") en klik op **Koppel Spotify**.
-4. Open Spotify op een apparaat en speel kort iets af, zodat er een actief apparaat is.
+## Spelen
+1. Kies de spelvorm: 1 lijn, 2 lijnen of volle kaart.
+2. Open Spotify op het apparaat met het geluid, speel kort iets af en klik op **Apparaten vernieuwen**.
+3. Klik op **Volgend liedje**. Het liedje start vanzelf; spelers strepen het af.
+4. Roept iemand bingo? Ga naar **Kaart controleren** en vul het kaartnummer in.
+5. Nieuwe ronde: **Nieuw spel**. Namen blijven bewaard.
 
-Automatisch afspelen vraagt Spotify Premium.
+## Als iets niet werkt
+- **Geen apparaat gevonden:** open Spotify, speel kort iets af en klik op Apparaten vernieuwen.
+- **Koppeling verlopen:** klik opnieuw op Koppel Spotify.
+- **Verkeerd geklikt:** Laatste ongedaan maken.
+- **Zonder Spotify-koppeling:** de groene knop zoekt het liedje op in Spotify.
